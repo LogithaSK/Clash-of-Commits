@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08 · Flex Wallet — Token Vault</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cosmic-black': '#080611',
+        'royal-purple': '#100A21',
+        'deep-violet': '#24103F',
+        'electric-purple': '#8B3DFF',
+        'neon-violet': '#B66AFF',
+        'lavender-glow': '#D6B5FF',
+        'legendary-gold': '#FFC857',
+        'cyan-holo': '#57E7FF',
+        'health-green': '#4CE6A0',
+        'danger-red': '#FF496C',
+        'primary': '#D4BBFF',
+        'on-primary': '#41008B',
+        'primary-container': '#8B3DFF',
+        'on-primary-container': '#FAF1FF',
+        'secondary': '#FFC857',
+        'on-secondary': '#261900',
+        'secondary-container': '#5D4200',
+        'on-secondary-container': '#FFDEA4',
+        'tertiary': '#57E7FF',
+        'on-tertiary': '#00363E',
+        'tertiary-container': '#004E59',
+        'on-tertiary-container': '#D3F7FF',
+        'success': '#4CE6A0',
+        'on-success': '#002918',
+        'error': '#FF496C',
+        'on-error': '#282828',
+        'error-container': '#690018',
+        'on-error-container': '#FFDAD6',
+        'background': '#080611',
+        'on-background': '#F5EEFF',
+        'surface': '#100A21',
+        'on-surface': '#F5EEFF',
+        'surface-container-lowest': '#080611',
+        'surface-container-low': '#160F2B',
+        'surface-container': '#1D1338',
+        'surface-container-high': '#24103F',
+        'surface-container-highest': '#321C54',
+        'on-surface-variant': '#D6B5FF',
+        'outline': '#7C7387',
+        'outline-variant': '#4B356E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'stat': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.7px', fontWeight: '500' }],
+        'stat-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'stat-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'stat-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'bar-fill': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-cosmic-black text-on-surface min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- LEFT: Compact Game Command Rail -->
+  <aside class="lg:w-64 shrink-0 bg-surface/95 border-b lg:border-b-0 lg:border-r border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-lg z-20">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <a href="../01-welcome/Welcome.html" class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-electric-purple text-headline-md" aria-hidden="true">hexagon</span>
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface tracking-wider uppercase">AuraRupee</span>
+        </a>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-cyan-holo border border-outline-variant">S01</span>
+      </div>
+
+      <nav aria-label="Aura Realm Navigation" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-1 gap-gutter-xs">
+        <a href="../03-aura-realm-hub/AuraRealmHub.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">castle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Aura Realm</span>
+        </a>
+        <a href="../04-spend-boss-arena/SpendBossArena.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-danger-red" aria-hidden="true">swords</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Boss Arena</span>
+        </a>
+        <a href="../05-quest-board/QuestBoard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-legendary-gold" aria-hidden="true">assignment</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Quest Board</span>
+        </a>
+        <a href="../06-flexifi-modes/FlexiFiModes.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">FlexiFi Modes</span>
+        </a>
+        <a href="../07-spendsense-ai/SpendSenseAI.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-cyan-holo" aria-hidden="true">neurology</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">SpendSense AI</span>
+        </a>
+        <a href="../08-flex-wallet/FlexWallet.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-secondary-container text-on-secondary-container border border-legendary-gold">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Flex Wallet</span>
+        </a>
+        <a href="../09-rewards-marketplace/RewardsMarketplace.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Marketplace</span>
+        </a>
+        <a href="../10-player-profile/PlayerProfile.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+        </a>
+        <a href="../11-achievements/Achievements.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-legendary-gold" aria-hidden="true">emoji_events</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Achievements</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- MAIN LEGENDARY TOKEN VAULT -->
+  <main class="flex-1 relative p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYDkZJSiPrnj1WCd-6jHdYhjRQ1g006YIMt4SXf2zVAD_6PEAylCK4HaBne0YlQrsLK6heT2T6XrTpZFOsS7JZEgXH-xPdQKaJnzSJkA8ilYv7uASvI-e97hzQDkMyLJpnCIEHd3pmLMr3VgCs1D5in51imOceSYC121ZMHe-zlVnw5ZULFU8q-Sk2oZOqdmoQZgtebTIgdKITi2B_KgGAUZhKkWwOVxHOJK4IaV4IE0YeidKrogZcK-8FX86n" alt="Legendary Token Vault Chamber" class="w-full h-full object-cover opacity-50">
+      <div class="absolute inset-0 bg-gradient-to-b from-cosmic-black/80 via-royal-purple/70 to-cosmic-black/95"></div>
+    </div>
+
+    <!-- Dual Vault Header: Flex Tokens vs Savings Vault (₹) -->
+    <header class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+      <!-- Flex Token Chamber -->
+      <article class="rounded-xl bg-surface-container/90 border border-legendary-gold p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-legendary-gold uppercase">Flex Token Chamber</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container uppercase">Gold Rank</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <span data-design-text-token="display-md" class="font-stat text-display-md-mobile lg:text-display-md text-legendary-gold tabular-nums">720</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-cyan-holo uppercase">180 to Platinum</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">In-game reward currency earned from quests &amp; bosses. Separate from real Rupee savings.</p>
+      </article>
+
+      <!-- Savings Vault (₹) -->
+      <article class="rounded-xl bg-surface-container/90 border border-health-green p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-health-green uppercase">Treasure Savings Vault (₹)</span>
+          <button type="button" onclick="openGoalModal()" class="px-gutter-md py-gutter-xs rounded-md bg-primary-container text-on-primary-container border border-neon-violet">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">+ New Goal</span>
+          </button>
+        </div>
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <span id="vault-total-saved" data-design-text-token="display-md" class="font-stat text-display-md-mobile lg:text-display-md text-health-green tabular-nums">₹6,500</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Across 2 Active Goals</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Protect your real-world savings targets inside the Aura Vault.</p>
+      </article>
+    </header>
+
+    <!-- SAVINGS VAULT GOALS -->
+    <section class="relative z-10 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">Active Savings Goals</h2>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-health-green uppercase">Protected Treasure</span>
+      </div>
+      <div id="goals-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+        <!-- Goal 1: New Gaming Headphones -->
+        <article data-goal-id="headphones" class="rounded-xl bg-surface-container/95 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-holo uppercase">Target Date: 30 Mar</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">New Gaming Headphones</h3>
+            </div>
+            <span data-design-text-token="stat-md" class="font-stat text-stat-md text-on-surface-variant tabular-nums">Target: ₹5,000</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-sm rounded bg-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Saved</span>
+              <p class="goal-saved font-stat text-stat-md text-health-green tabular-nums">₹2,000</p>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Remaining</span>
+              <p class="goal-rem font-stat text-stat-md text-legendary-gold tabular-nums">₹3,000</p>
+            </div>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-cosmic-black overflow-hidden">
+            <div class="goal-bar h-full bg-health-green rounded-full" style="width: 40%"></div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="openVaultAction(&#39;add&#39;, &#39;New Gaming Headphones&#39;, 5000, 2000, this)" class="flex-1 py-gutter-sm rounded-md bg-success text-on-success font-label text-label-md uppercase">Add Savings</button>
+            <button type="button" onclick="openVaultAction(&#39;withdraw&#39;, &#39;New Gaming Headphones&#39;, 5000, 2000, this)" class="flex-1 py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-danger-red font-label text-label-md uppercase">Withdraw</button>
+          </div>
+        </article>
+
+        <!-- Goal 2: Semester Trip Reserve -->
+        <article data-goal-id="trip" class="rounded-xl bg-surface-container/95 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-holo uppercase">Target Date: 15 May</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Semester Trip Reserve</h3>
+            </div>
+            <span data-design-text-token="stat-md" class="font-stat text-stat-md text-on-surface-variant tabular-nums">Target: ₹8,000</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-sm rounded bg-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Saved</span>
+              <p class="goal-saved font-stat text-stat-md text-health-green tabular-nums">₹4,500</p>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Remaining</span>
+              <p class="goal-rem font-stat text-stat-md text-legendary-gold tabular-nums">₹3,500</p>
+            </div>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-cosmic-black overflow-hidden">
+            <div class="goal-bar h-full bg-health-green rounded-full" style="width: 56%"></div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="openVaultAction(&#39;add&#39;, &#39;Semester Trip Reserve&#39;, 8000, 4500, this)" class="flex-1 py-gutter-sm rounded-md bg-success text-on-success font-label text-label-md uppercase">Add Savings</button>
+            <button type="button" onclick="openVaultAction(&#39;withdraw&#39;, &#39;Semester Trip Reserve&#39;, 8000, 4500, this)" class="flex-1 py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-danger-red font-label text-label-md uppercase">Withdraw</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4 Collectible Reward Rank Tiers -->
+    <section class="relative z-10 flex flex-col gap-gutter-sm">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">Flex Token Rank Tiers</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <article class="rounded-lg bg-surface-container/90 border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Unlocked</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">BRONZE</h3>
+          <span data-design-text-token="stat-sm" class="font-stat text-stat-sm text-on-surface-variant tabular-nums">0 – 299 Tokens</span>
+        </article>
+
+        <article class="rounded-lg bg-surface-container/90 border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Unlocked</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">SILVER</h3>
+          <span data-design-text-token="stat-sm" class="font-stat text-stat-sm text-on-surface-variant tabular-nums">300 – 599 Tokens</span>
+        </article>
+
+        <article class="rounded-lg bg-surface-container-high/95 border-2 border-legendary-gold p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-legendary-gold uppercase">Current Rank</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-legendary-gold">GOLD</h3>
+          <span data-design-text-token="stat-sm" class="font-stat text-stat-sm text-on-surface tabular-nums">600 – 899 Tokens</span>
+        </article>
+
+        <article class="rounded-lg bg-surface-container-low/80 border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-holo uppercase">Locked</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">PLATINUM</h3>
+          <span data-design-text-token="stat-sm" class="font-stat text-stat-sm text-on-surface-variant tabular-nums">900+ Tokens</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Deposit/Withdrawal History & Token Ledger -->
+    <section class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+      <article class="rounded-lg bg-surface-container/90 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-health-green uppercase">Savings Vault History (₹)</h2>
+        <div id="vault-history" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-container-low">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Deposit · New Gaming Headphones</span>
+            <span data-design-text-token="stat-md" class="font-stat text-stat-md text-health-green tabular-nums">+₹1,000</span>
+          </div>
+          <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-container-low">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Deposit · Semester Trip Reserve</span>
+            <span data-design-text-token="stat-md" class="font-stat text-stat-md text-health-green tabular-nums">+₹1,500</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-lg bg-surface-container/90 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-legendary-gold uppercase">Flex Token Ledger</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-container-low">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">7-Day Discipline Streak</span>
+            <span data-design-text-token="stat-md" class="font-stat text-stat-md text-health-green tabular-nums">+50</span>
+          </div>
+          <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-container-low">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Campus Coffee Demo Voucher</span>
+            <span data-design-text-token="stat-md" class="font-stat text-stat-md text-danger-red tabular-nums">-150</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- New Goal Modal -->
+    <div id="goal-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-cosmic-black/80 flex items-center justify-center p-gutter-lg">
+      <form onsubmit="createGoal(event)" class="max-w-md w-full rounded-xl bg-surface-container-high border border-neon-violet p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">Create Savings Goal</h3>
+        <input id="new-goal-name" type="text" placeholder="Goal Name (e.g. Mechanical Keyboard)" required class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <input id="new-goal-target" type="number" placeholder="Target ₹" required class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-stat text-stat-sm text-on-surface">
+          <input id="new-goal-date" type="text" placeholder="Target Date (e.g. 20 Jun)" required class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+        </div>
+        <div class="flex justify-end gap-gutter-sm">
+          <button type="button" onclick="closeGoalModal()" class="px-gutter-md py-gutter-sm rounded-md bg-surface-container text-on-surface border border-outline-variant">Cancel</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container">Create Goal</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Add / Withdraw Savings Modal -->
+    <div id="vault-action-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-cosmic-black/80 flex items-center justify-center p-gutter-lg">
+      <form onsubmit="confirmVaultAction(event)" class="max-w-sm w-full rounded-xl bg-surface-container-high border border-health-green p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 id="vault-action-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">Add Savings</h3>
+        <p id="vault-action-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant"></p>
+        <input id="vault-action-amt" type="number" min="1" placeholder="Enter ₹ amount" required class="rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-stat text-stat-md text-on-surface">
+        <div class="flex justify-end gap-gutter-sm">
+          <button type="button" onclick="closeVaultAction()" class="px-gutter-md py-gutter-sm rounded-md bg-surface-container text-on-surface border border-outline-variant">Cancel</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded-md bg-success text-on-success">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    let activeVaultCtx = null;
+    function openGoalModal() { document.getElementById('goal-modal').classList.remove('hidden'); }
+    function closeGoalModal() { document.getElementById('goal-modal').classList.add('hidden'); }
+    function createGoal(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-goal-name').value.trim();
+      const target = parseInt(document.getElementById('new-goal-target').value, 10) || 1000;
+      const date = document.getElementById('new-goal-date').value.trim();
+      const card = document.createElement('article');
+      card.className = 'rounded-xl bg-surface-container/95 border border-cyan-holo p-gutter-lg flex flex-col gap-gutter-md';
+      card.innerHTML = `<div class="flex items-start justify-between gap-gutter-sm"><div><span class="font-label text-label-sm text-cyan-holo uppercase">Target Date: ${date}</span><h3 class="font-headline text-headline-sm text-on-surface">${name}</h3></div><span class="font-stat text-stat-md text-on-surface-variant tabular-nums">Target: ₹${target.toLocaleString('en-IN')}</span></div><div class="grid grid-cols-2 gap-gutter-sm"><div class="p-gutter-sm rounded bg-surface-container-low"><span class="font-label text-label-sm text-on-surface-variant uppercase">Saved</span><p class="goal-saved font-stat text-stat-md text-health-green tabular-nums">₹0</p></div><div class="p-gutter-sm rounded bg-surface-container-low"><span class="font-label text-label-sm text-on-surface-variant uppercase">Remaining</span><p class="goal-rem font-stat text-stat-md text-legendary-gold tabular-nums">₹${target.toLocaleString('en-IN')}</p></div></div><div class="w-full h-2.5 rounded-full bg-cosmic-black overflow-hidden"><div class="goal-bar h-full bg-health-green rounded-full" style="width: 0%"></div></div><div class="flex items-center gap-gutter-sm pt-gutter-xs"><button type="button" onclick="openVaultAction('add', '${name}', ${target}, 0, this)" class="flex-1 py-gutter-sm rounded-md bg-success text-on-success font-label text-label-md uppercase">Add Savings</button><button type="button" onclick="openVaultAction('withdraw', '${name}', ${target}, 0, this)" class="flex-1 py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md uppercase">Withdraw</button></div>`;
+      document.getElementById('goals-grid').appendChild(card);
+      closeGoalModal();
+      e.target.reset();
+    }
+    function openVaultAction(mode, name, target, saved, btn) {
+      const card = btn.closest('article');
+      const curSaved = parseInt(card.querySelector('.goal-saved').textContent.replace(/[^0-9]/g, ''), 10) || 0;
+      activeVaultCtx = { mode, name, target, saved: curSaved, card };
+      document.getElementById('vault-action-title').textContent = mode === 'add' ? 'Add Savings' : 'Withdraw Savings';
+      document.getElementById('vault-action-sub').textContent = name + ' · Current Saved: ₹' + curSaved.toLocaleString('en-IN');
+      document.getElementById('vault-action-modal').classList.remove('hidden');
+    }
+    function closeVaultAction() { document.getElementById('vault-action-modal').classList.add('hidden'); }
+    function confirmVaultAction(e) {
+      e.preventDefault();
+      if (!activeVaultCtx) return;
+      const amt = parseInt(document.getElementById('vault-action-amt').value, 10) || 0;
+      const nextSaved = activeVaultCtx.mode === 'add' ? activeVaultCtx.saved + amt : Math.max(0, activeVaultCtx.saved - amt);
+      const nextRem = Math.max(0, activeVaultCtx.target - nextSaved);
+      const pct = Math.min(100, Math.round((nextSaved / activeVaultCtx.target) * 100));
+      activeVaultCtx.card.querySelector('.goal-saved').textContent = '₹' + nextSaved.toLocaleString('en-IN');
+      activeVaultCtx.card.querySelector('.goal-rem').textContent = '₹' + nextRem.toLocaleString('en-IN');
+      activeVaultCtx.card.querySelector('.goal-bar').style.width = pct + '%';
+      const hist = document.createElement('div');
+      hist.className = 'flex items-center justify-between p-gutter-sm rounded bg-surface-container-low';
+      const sign = activeVaultCtx.mode === 'add' ? '+' : '-';
+      const cls = activeVaultCtx.mode === 'add' ? 'text-health-green' : 'text-danger-red';
+      const label = activeVaultCtx.mode === 'add' ? 'Deposit' : 'Withdrawal';
+      hist.innerHTML = `<span class="font-body text-body-md text-on-surface">${label} · ${activeVaultCtx.name}</span><span class="font-stat text-stat-md ${cls} tabular-nums">${sign}₹${amt.toLocaleString('en-IN')}</span>`;
+      document.getElementById('vault-history').prepend(hist);
+      closeVaultAction();
+      e.target.reset();
+    }
+  </script>
+
+
+</body></html>

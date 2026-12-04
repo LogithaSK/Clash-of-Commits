@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 · Spend Boss Arena — AuraRupee</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cosmic-black': '#080611',
+        'royal-purple': '#100A21',
+        'deep-violet': '#24103F',
+        'electric-purple': '#8B3DFF',
+        'neon-violet': '#B66AFF',
+        'lavender-glow': '#D6B5FF',
+        'legendary-gold': '#FFC857',
+        'cyan-holo': '#57E7FF',
+        'health-green': '#4CE6A0',
+        'danger-red': '#FF496C',
+        'primary': '#D4BBFF',
+        'on-primary': '#41008B',
+        'primary-container': '#8B3DFF',
+        'on-primary-container': '#FAF1FF',
+        'secondary': '#FFC857',
+        'on-secondary': '#261900',
+        'secondary-container': '#5D4200',
+        'on-secondary-container': '#FFDEA4',
+        'tertiary': '#57E7FF',
+        'on-tertiary': '#00363E',
+        'tertiary-container': '#004E59',
+        'on-tertiary-container': '#D3F7FF',
+        'success': '#4CE6A0',
+        'on-success': '#002918',
+        'error': '#FF496C',
+        'on-error': '#282828',
+        'error-container': '#690018',
+        'on-error-container': '#FFDAD6',
+        'background': '#080611',
+        'on-background': '#F5EEFF',
+        'surface': '#100A21',
+        'on-surface': '#F5EEFF',
+        'surface-container-lowest': '#080611',
+        'surface-container-low': '#160F2B',
+        'surface-container': '#1D1338',
+        'surface-container-high': '#24103F',
+        'surface-container-highest': '#321C54',
+        'on-surface-variant': '#D6B5FF',
+        'outline': '#7C7387',
+        'outline-variant': '#4B356E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'stat': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.7px', fontWeight: '500' }],
+        'stat-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'stat-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'stat-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'bar-fill': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-cosmic-black text-on-surface min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- LEFT: Compact Game Command Rail -->
+  <aside class="lg:w-64 shrink-0 bg-surface/95 border-b lg:border-b-0 lg:border-r border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-lg z-20">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <a href="../01-welcome/Welcome.html" class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-electric-purple text-headline-md" aria-hidden="true">hexagon</span>
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface tracking-wider uppercase">AuraRupee</span>
+        </a>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-cyan-holo border border-outline-variant">S01</span>
+      </div>
+
+      <a href="../10-player-profile/PlayerProfile.html" class="p-gutter-sm rounded-md bg-surface-container border border-outline-variant flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ykhaMttDQa8GQBvdZKtfP_UKJdl1wSOB3sd8eQXcX5sSwDrneX8uCw6E41gRvDdPtfgrKZuM8Gihb_6fFv8IDXFaelMwMo4AN55_bfXtNpuigNjs4sD3N4TnBldYBxJfskmol1I3HYUur1a_ni0LouoGNCNHyGWEK5OZa3trJ-zCdWvywKrg68xEOjPd8CoJFvkPwenF-tzJWK-olbCUEelwV7iuhE2oeAfWgp9p2HoP99oCdhxYNXhW" alt="Aarav Mehta" class="w-11 h-11 rounded object-cover border border-neon-violet">
+        <div class="flex flex-col min-w-0 flex-1">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Aarav Mehta</span>
+          <span data-design-text-token="stat-sm" class="font-stat text-stat-sm text-legendary-gold tabular-nums">LV. 14 · Silver Warden</span>
+        </div>
+      </a>
+
+      <nav aria-label="Aura Realm Navigation" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-1 gap-gutter-xs">
+        <a href="../03-aura-realm-hub/AuraRealmHub.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">castle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Aura Realm</span>
+        </a>
+        <a href="../04-spend-boss-arena/SpendBossArena.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-error text-on-error border border-danger-red">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">swords</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Boss Arena</span>
+        </a>
+        <a href="../05-quest-board/QuestBoard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-legendary-gold" aria-hidden="true">assignment</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Quest Board</span>
+        </a>
+        <a href="../06-flexifi-modes/FlexiFiModes.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">FlexiFi Modes</span>
+        </a>
+        <a href="../07-spendsense-ai/SpendSenseAI.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-cyan-holo" aria-hidden="true">neurology</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">SpendSense AI</span>
+        </a>
+        <a href="../08-flex-wallet/FlexWallet.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-legendary-gold" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Flex Wallet</span>
+        </a>
+        <a href="../09-rewards-marketplace/RewardsMarketplace.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Marketplace</span>
+        </a>
+        <a href="../10-player-profile/PlayerProfile.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+        </a>
+        <a href="../11-achievements/Achievements.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-legendary-gold" aria-hidden="true">emoji_events</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Achievements</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- SIGNATURE BOSS BATTLE ARENA -->
+  <main class="flex-1 relative flex flex-col justify-between p-gutter-lg gap-gutter-lg overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMfDny07u-O2w_FYmuYRAjkjZUvueTVMRnvV_BrUdyvEAxEVnbMpomq-0Tyg-iJJ_IB8X-F0ChuyNJN2jRiZJNUQGuRi97Az9tH9dHpwmClhABkedAj4uNyfRMaeBUfe6KXbJPmpkQzTmxgpi8Ul24XPf09ELH3nsyQ0BCcUQ4lS0ZtgXMilDvxQrysFERXNa6J-1YXis8exkQVlBTU8H7S_oA4pHy1vFQ9OSFG6USiIpiPcn6uIkLP33PmUwh" alt="The Budget Destroyer Boss Arena" class="w-full h-full object-cover opacity-75">
+      <div class="absolute inset-0 bg-gradient-to-t from-cosmic-black via-cosmic-black/45 to-cosmic-black/85"></div>
+    </div>
+
+    <!-- Top Boss Health HUD -->
+    <header class="relative z-10 flex flex-col gap-gutter-sm max-w-4xl mx-auto w-full">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-error text-on-error uppercase">Boss Lv. 18</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface uppercase">THE BUDGET DESTROYER</h1>
+        </div>
+        <span id="boss-hp-text" data-design-text-token="stat-md" class="font-stat text-stat-md text-danger-red tabular-nums">HP 1,500 / 4,000</span>
+      </div>
+
+      <div class="w-full h-4 rounded-full bg-cosmic-black border border-danger-red overflow-hidden p-gutter-xs">
+        <div id="boss-hp-bar" class="h-full bg-danger-red rounded-full transition-all duration-bar-fill ease-bar-fill" style="width: 38%"></div>
+      </div>
+    </header>
+
+    <!-- Bottom Battle Telemetry & Action Controls -->
+    <section class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end mt-auto">
+      <!-- Left: Category & Spending Breakdown -->
+      <article class="lg:col-span-5 rounded-lg bg-surface-container/95 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-cyan-holo uppercase">Encounter Details</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-lavender-glow uppercase">Food &amp; Dining</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Budget</span>
+            <span data-design-text-token="stat-md" class="font-stat text-stat-md text-on-surface tabular-nums">₹4,000</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Spent</span>
+            <span data-design-text-token="stat-md" class="font-stat text-stat-md text-danger-red tabular-nums">₹2,500</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Remaining</span>
+            <span data-design-text-token="stat-md" class="font-stat text-stat-md text-health-green tabular-nums">₹1,500</span>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+          Battle objective: Stay within your remaining food budget to defeat this boss.
+        </p>
+      </article>
+
+      <!-- Right: Attack Actions & Battle State -->
+      <article class="lg:col-span-7 rounded-lg bg-surface-container/95 border border-legendary-gold p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-legendary-gold uppercase">Victory Reward: +400 XP · 75 Flex Tokens</span>
+          <span id="battle-status" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-health-green uppercase">Player Shield Active</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <button type="button" onclick="strikeBoss()" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-error text-on-error border border-danger-red hover:opacity-90 active:scale-95 transition-transform">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Attack / Log Safe Day</span>
+          </button>
+
+          <button id="claim-boss-btn" type="button" onclick="claimBossVictory()" disabled class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-surface-container-high text-on-surface-variant border border-outline-variant cursor-not-allowed">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Claim Victory Reward</span>
+          </button>
+
+          <button type="button" onclick="retryBattle()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-cyan-holo transition-colors">
+            <span class="material-symbols-outlined text-title-md text-cyan-holo" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Retry Battle</span>
+          </button>
+        </div>
+
+        <div id="outcome-banner" class="hidden p-gutter-md rounded-md bg-surface-container-lowest border border-legendary-gold flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="outcome-title" data-design-text-token="title-md" class="font-title text-title-md text-legendary-gold uppercase">Victory! Boss Vanquished</span>
+            <span id="outcome-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">You defended ₹1,500 in Food &amp; Dining. Claim your +400 XP &amp; 75 Flex Tokens.</span>
+          </div>
+          <span class="material-symbols-outlined text-legendary-gold text-headline-lg" aria-hidden="true">workspace_premium</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="game-toast" role="status" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 px-gutter-lg py-gutter-md rounded-lg bg-surface-container-high border border-legendary-gold text-on-surface flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-legendary-gold text-title-md" aria-hidden="true">auto_awesome</span>
+      <span id="game-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg uppercase"></span>
+    </div>
+  </main>
+
+  <script>
+    const STATE_KEY = 'aurarupee_state_v1';
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { xp: 2450, level: 14, tokens: 720, activeMode: 'Balanced Mode', claimedQuests: [], bossDefeated: false, bossRewardClaimed: false, redeemedRewards: [] };
+    }
+    function saveState(s) {
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(s)); } catch (e) {}
+    }
+    function showToast(msg) {
+      const t = document.getElementById('game-toast');
+      document.getElementById('game-toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    let state = loadState();
+    let bossHp = state.bossDefeated ? 0 : 1500;
+    function renderBoss() {
+      document.getElementById('boss-hp-text').textContent = 'HP ' + bossHp.toLocaleString('en-IN') + ' / 4,000';
+      document.getElementById('boss-hp-bar').style.width = Math.round((bossHp / 4000) * 100) + '%';
+      const claimBtn = document.getElementById('claim-boss-btn');
+      if (bossHp === 0) {
+        document.getElementById('outcome-banner').classList.remove('hidden');
+        if (!state.bossRewardClaimed) {
+          claimBtn.disabled = false;
+          claimBtn.className = 'inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-secondary text-on-secondary border border-legendary-gold hover:opacity-90 cursor-pointer';
+        } else {
+          claimBtn.disabled = true;
+          claimBtn.querySelector('span:last-child').textContent = 'Reward Claimed';
+          claimBtn.className = 'inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-success text-on-success cursor-default';
+        }
+      } else {
+        document.getElementById('outcome-banner').classList.add('hidden');
+        claimBtn.disabled = true;
+        claimBtn.querySelector('span:last-child').textContent = 'Claim Victory Reward';
+        claimBtn.className = 'inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-surface-container-high text-on-surface-variant border border-outline-variant cursor-not-allowed';
+      }
+    }
+    function strikeBoss() {
+      if (bossHp === 0) return;
+      bossHp = Math.max(0, bossHp - 500);
+      if (bossHp === 0) {
+        state.bossDefeated = true;
+        saveState(state);
+        showToast('BOSS DEFEATED — THE BUDGET DESTROYER!');
+      } else {
+        showToast('CRITICAL HIT! -500 BOSS HP');
+      }
+      renderBoss();
+    }
+    function claimBossVictory() {
+      if (bossHp > 0 || state.bossRewardClaimed) return;
+      state.bossRewardClaimed = true;
+      state.xp += 400;
+      state.tokens += 75;
+      if (state.xp >= 3000) { state.level += 1; }
+      saveState(state);
+      showToast('+400 XP & +75 FLEX TOKENS AWARDED!');
+      renderBoss();
+    }
+    function retryBattle() {
+      bossHp = 1500;
+      state.bossDefeated = false;
+      saveState(state);
+      renderBoss();
+      showToast('BATTLE RESET — DEFEND YOUR ₹1,500!');
+    }
+    renderBoss();
+  </script>
+
+
+</body></html>

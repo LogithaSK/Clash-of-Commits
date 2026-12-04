@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 · FlexiFi — Choose Your Game Mode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cosmic-black': '#080611',
+        'royal-purple': '#100A21',
+        'deep-violet': '#24103F',
+        'electric-purple': '#8B3DFF',
+        'neon-violet': '#B66AFF',
+        'lavender-glow': '#D6B5FF',
+        'legendary-gold': '#FFC857',
+        'cyan-holo': '#57E7FF',
+        'health-green': '#4CE6A0',
+        'danger-red': '#FF496C',
+        'primary': '#D4BBFF',
+        'on-primary': '#41008B',
+        'primary-container': '#8B3DFF',
+        'on-primary-container': '#FAF1FF',
+        'secondary': '#FFC857',
+        'on-secondary': '#261900',
+        'secondary-container': '#5D4200',
+        'on-secondary-container': '#FFDEA4',
+        'tertiary': '#57E7FF',
+        'on-tertiary': '#00363E',
+        'tertiary-container': '#004E59',
+        'on-tertiary-container': '#D3F7FF',
+        'success': '#4CE6A0',
+        'on-success': '#002918',
+        'error': '#FF496C',
+        'on-error': '#282828',
+        'error-container': '#690018',
+        'on-error-container': '#FFDAD6',
+        'background': '#080611',
+        'on-background': '#F5EEFF',
+        'surface': '#100A21',
+        'on-surface': '#F5EEFF',
+        'surface-container-lowest': '#080611',
+        'surface-container-low': '#160F2B',
+        'surface-container': '#1D1338',
+        'surface-container-high': '#24103F',
+        'surface-container-highest': '#321C54',
+        'on-surface-variant': '#D6B5FF',
+        'outline': '#7C7387',
+        'outline-variant': '#4B356E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'stat': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.7px', fontWeight: '500' }],
+        'stat-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'stat-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'stat-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'bar-fill': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-cosmic-black text-on-surface min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- LEFT: Compact Game Command Rail -->
+  <aside class="lg:w-64 shrink-0 bg-surface/95 border-b lg:border-b-0 lg:border-r border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-lg z-20">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <a href="../01-welcome/Welcome.html" class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-electric-purple text-headline-md" aria-hidden="true">hexagon</span>
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface tracking-wider uppercase">AuraRupee</span>
+        </a>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-cyan-holo border border-outline-variant">S01</span>
+      </div>
+
+      <nav aria-label="Aura Realm Navigation" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-1 gap-gutter-xs">
+        <a href="../03-aura-realm-hub/AuraRealmHub.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">castle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Aura Realm</span>
+        </a>
+        <a href="../04-spend-boss-arena/SpendBossArena.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-danger-red" aria-hidden="true">swords</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Boss Arena</span>
+        </a>
+        <a href="../05-quest-board/QuestBoard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-legendary-gold" aria-hidden="true">assignment</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Quest Board</span>
+        </a>
+        <a href="../06-flexifi-modes/FlexiFiModes.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container border border-neon-violet">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">FlexiFi Modes</span>
+        </a>
+        <a href="../07-spendsense-ai/SpendSenseAI.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-cyan-holo" aria-hidden="true">neurology</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">SpendSense AI</span>
+        </a>
+        <a href="../08-flex-wallet/FlexWallet.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-legendary-gold" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Flex Wallet</span>
+        </a>
+        <a href="../09-rewards-marketplace/RewardsMarketplace.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Marketplace</span>
+        </a>
+        <a href="../10-player-profile/PlayerProfile.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+        </a>
+        <a href="../11-achievements/Achievements.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-legendary-gold" aria-hidden="true">emoji_events</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Achievements</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- MAIN CLASS / MODE SELECTION -->
+  <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg bg-cosmic-black">
+    <header class="flex flex-wrap items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-cyan-holo uppercase">FlexiFi Class Selection</span>
+        <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface uppercase">CHOOSE YOUR GAME MODE</h1>
+      </div>
+      <span id="active-mode-pill" data-design-text-token="label-md" class="font-label text-label-md px-gutter-md py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container border border-legendary-gold uppercase">Selected: Balanced Mode</span>
+    </header>
+
+    <!-- 4 Visually Distinct Game-Mode Environments -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+      <!-- 1. LOCK MODE -->
+      <article class="mode-card rounded-xl overflow-hidden bg-surface-container border border-outline-variant flex flex-col justify-between">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU3GlSQfUmlmQBRxFEGv1fNajLirs5F3aH5D_BhU61fXRK6QzNvSe9CcO0ltYgn_NuYM7SPOG8h-Wv0JMlCD1WILU17p9kIgtkTFIiy5OJ6V4rBiodmGCKq98QocQq7SGaHs-QfXPYcmgqaQ0SgUeGFPmAuSB6c5H5FnUuj636tsI-m7m_hhCUygoBjZoXwEkWZirgYcYBdDGrQkZApN6m5hRHMQ4gZJ96GLFa7RS835p6dhVOR4ugrOnB" alt="Fortified Purple Fortress" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-cosmic-black/50"></div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm absolute top-gutter-md left-gutter-md px-gutter-md py-gutter-xs rounded-full bg-surface-container-highest text-lavender-glow border border-neon-violet uppercase">Difficulty: High</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Lock Mode</h2>
+              <span data-design-text-token="stat-sm" class="font-stat text-stat-sm text-lavender-glow">Rec. Lv. 08+</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Strict spending discipline inside a fortified purple citadel. Zero non-essential impulse buffers.</p>
+          </div>
+          <button type="button" onclick="selectMode(this, &#39;Lock Mode&#39;)" class="mode-btn w-full py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-neon-violet">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Select Lock Mode</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 2. BALANCED MODE (Active) -->
+      <article class="mode-card rounded-xl overflow-hidden bg-surface-container border-2 border-legendary-gold flex flex-col justify-between">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQKg3WKSxwje9J3E1kwxHEYF90f9ZxaVshB2SnFhDoMR4PbKOvzZ1z2jFOSSnXpntz69azn56fc-S08kPgWj8BSzQ-bUOaor-3IjpbqfYpPKz9YSZo-73euWDUAuQ_xn1t2E5y4I4W4oiERrVffCsTK2U44jO94UV6XmY7UjBK1_ujSSY64289vc1pxyvVztlOf3msIFmdMlAMG4eQOJfHltUXj2_8suk09lJtYGhmd-KktLpZReul9GsQmGU" alt="Balanced Futuristic Energy Temple" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-cosmic-black/50"></div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm absolute top-gutter-md left-gutter-md px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary uppercase">Difficulty: Standard</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Balanced Mode</h2>
+              <span data-design-text-token="stat-sm" class="font-stat text-stat-sm text-legendary-gold">Rec. Lv. 01+</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Maintain financial stability in a serene energy temple with automatic 20% weekly buffer protection.</p>
+          </div>
+          <button type="button" onclick="selectMode(this, &#39;Balanced Mode&#39;)" class="mode-btn w-full py-gutter-sm rounded-md bg-secondary text-on-secondary border border-legendary-gold">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Active Mode</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 3. FLEX MODE -->
+      <article class="mode-card rounded-xl overflow-hidden bg-surface-container border border-outline-variant flex flex-col justify-between">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAW7wZdGwo105bXf6kXVX1vO2nwmjX1ntaiZXfV3wbTbuu9ulmjBOHgTt7Otz-cgd1CT5e3LkmKdN0Ly-a-6aPLHRZmtSUDBnHJdfyePjwynzH-R16kAK2Y23qFPxJCP63uOF42Z6dTGvQzb92sGrHA1aoK3_LooBmkAYBPUOvn5Jdk3Xt5Rgt3OiwHZP-OLezCR7Z3alONAPSLxxLiJRzpMCWlmOPxyuOxROJmIIvnx3JpxYO3lw" alt="Vibrant Futuristic City" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-cosmic-black/50"></div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm absolute top-gutter-md left-gutter-md px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container uppercase">Difficulty: Relaxed</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Flex Mode</h2>
+              <span data-design-text-token="stat-sm" class="font-stat text-stat-sm text-cyan-holo">Rec. Lv. 01+</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Enjoy controlled financial flexibility across a vibrant neon city with weekend dining leeway.</p>
+          </div>
+          <button type="button" onclick="selectMode(this, &#39;Flex Mode&#39;)" class="mode-btn w-full py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-cyan-holo">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Select Flex Mode</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 4. HARDCORE FLEX MODE -->
+      <article class="mode-card rounded-xl overflow-hidden bg-surface-container border border-outline-variant flex flex-col justify-between">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3gaw1mPlcrV2VCuWrsuxO_sykgX7PYC8hoIpfoojj2rv3E1murOPF-j_qLuhRTHChM5QOJ75OEqeKPprg2Nw2KPBqjSa0sRAtTgIpOyaw5C5FO3Ah16nSZ0q-Y7HlOwrUvQO4AAaE3_fU_uiDmcU9plXq4LnQG8nAMna4nM8t82MdSBheGApbxCv0Rrf8kcQ8eB5Mw1h1cgABuiJuiK8VwTeYAR-TmJvcMvYuoImOMIuYh3YgdgIH2j7U" alt="Dark Volcanic Purple Arena" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-cosmic-black/50"></div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm absolute top-gutter-md left-gutter-md px-gutter-md py-gutter-xs rounded-full bg-error text-on-error uppercase">Difficulty: Extreme</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Hardcore Flex Mode</h2>
+              <span data-design-text-token="stat-sm" class="font-stat text-stat-sm text-danger-red">Rec. Lv. 15+</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Advanced financial discipline inside a volcanic arena. 2x XP &amp; Token multipliers for zero-overspend weeks.</p>
+          </div>
+          <button type="button" onclick="selectMode(this, &#39;Hardcore Flex Mode&#39;)" class="mode-btn w-full py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-danger-red">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Select Hardcore</span>
+          </button>
+        </div>
+      </article>
+    </section>
+    <!-- Mode Confirmation Dialog -->
+    <div id="mode-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-cosmic-black/80 flex items-center justify-center p-gutter-lg">
+      <div class="max-w-md w-full rounded-xl bg-surface-container-high border border-legendary-gold p-gutter-xl flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-holo uppercase">Confirm Game Mode</span>
+        <h2 id="modal-mode-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Switch Mode?</h2>
+        <p id="modal-mode-rules" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant"></p>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button type="button" onclick="closeModeModal()" class="px-gutter-md py-gutter-sm rounded-md bg-surface-container text-on-surface border border-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Cancel</span>
+          </button>
+          <button type="button" onclick="confirmMode()" class="px-gutter-lg py-gutter-sm rounded-md bg-secondary text-on-secondary border border-legendary-gold">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Activate Mode</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mode-toast" role="status" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 px-gutter-lg py-gutter-md rounded-lg bg-surface-container-high border border-health-green text-on-surface">
+      <span id="mode-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg uppercase"></span>
+    </div>
+  </main>
+
+  <script>
+    const STATE_KEY = 'aurarupee_state_v1';
+    const MODE_RULES = {
+      'Lock Mode': 'Strict spending discipline: 0% impulse buffer. Best for rapid savings recovery.',
+      'Balanced Mode': 'Steady 20% weekly buffer with balanced daily quests and standard XP.',
+      'Flex Mode': 'Relaxed weekend dining leeway with flexible category caps.',
+      'Hardcore Flex Mode': '2x XP & Flex Token multipliers for zero-overspend weeks.'
+    };
+    let pendingBtn = null;
+    let pendingName = '';
+    function selectMode(btn, name) {
+      pendingBtn = btn;
+      pendingName = name;
+      document.getElementById('modal-mode-title').textContent = 'Activate ' + name + '?';
+      document.getElementById('modal-mode-rules').textContent = MODE_RULES[name] || '';
+      document.getElementById('mode-modal').classList.remove('hidden');
+    }
+    function closeModeModal() {
+      document.getElementById('mode-modal').classList.add('hidden');
+    }
+    function confirmMode() {
+      if (!pendingBtn) return;
+      document.querySelectorAll('.mode-card').forEach(c => {
+        c.className = 'mode-card rounded-xl overflow-hidden bg-surface-container border border-outline-variant flex flex-col justify-between';
+      });
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.className = 'mode-btn w-full py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant';
+        b.querySelector('span').textContent = 'Select';
+      });
+      pendingBtn.closest('.mode-card').className = 'mode-card rounded-xl overflow-hidden bg-surface-container border-2 border-legendary-gold flex flex-col justify-between';
+      pendingBtn.className = 'mode-btn w-full py-gutter-sm rounded-md bg-secondary text-on-secondary border border-legendary-gold';
+      pendingBtn.querySelector('span').textContent = 'Active Mode';
+      document.getElementById('active-mode-pill').textContent = 'Selected: ' + pendingName;
+      try {
+        const s = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
+        s.activeMode = pendingName;
+        localStorage.setItem(STATE_KEY, JSON.stringify(s));
+      } catch (e) {}
+      closeModeModal();
+      const t = document.getElementById('mode-toast');
+      document.getElementById('mode-toast-text').textContent = pendingName + ' Activated!';
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+  </script>
+
+
+</body></html>
