@@ -1,0 +1,6 @@
+{
+  "name": "AuraRupee",
+  "description": "An immersive 2.5D RPG-inspired personal finance and financial literacy experience set in Aura Nexus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

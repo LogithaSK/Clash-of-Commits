@@ -1,0 +1,16 @@
+services:
+  aurarupee:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////data/aurarupee.db
+      - ENVIRONMENT=production
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - aurarupee_data:/data
+
+volumes:
+  aurarupee_data:

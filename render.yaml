@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: aurarupee-app
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./aurarupee.db
+      - key: GEMINI_API_KEY
+        sync: false
