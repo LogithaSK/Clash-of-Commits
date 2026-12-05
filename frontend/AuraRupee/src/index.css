@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Default Theme: Neon Cyberpunk */
+  --bg-canvas: #070510;
+  --bg-surface: #110d24;
+  --bg-surface-elevated: #1a1438;
+  --bg-panel: rgba(14, 10, 30, 0.92);
+  --border-subtle: rgba(168, 85, 247, 0.24);
+  --border-strong: rgba(34, 211, 238, 0.45);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #22d3ee;
+  --accent-secondary: #e879f9;
+  --accent-highlight: #a855f7;
+  --plaza-floor: #0e0a1f;
+  --plaza-grid: rgba(34, 211, 238, 0.14);
+  --plaza-path: rgba(232, 121, 249, 0.35);
+}
+
+[data-theme="neon-cyberpunk"] {
+  --bg-canvas: #070510;
+  --bg-surface: #110d24;
+  --bg-surface-elevated: #1a1438;
+  --bg-panel: rgba(14, 10, 30, 0.92);
+  --border-subtle: rgba(168, 85, 247, 0.26);
+  --border-strong: rgba(34, 211, 238, 0.5);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #22d3ee;
+  --accent-secondary: #e879f9;
+  --accent-highlight: #a855f7;
+  --plaza-floor: #0e0a1f;
+  --plaza-grid: rgba(34, 211, 238, 0.14);
+  --plaza-path: rgba(232, 121, 249, 0.4);
+}
+
+[data-theme="fantasy-tech"] {
+  --bg-canvas: #09081a;
+  --bg-surface: #141232;
+  --bg-surface-elevated: #1e1b4b;
+  --bg-panel: rgba(18, 16, 44, 0.92);
+  --border-subtle: rgba(167, 139, 250, 0.28);
+  --border-strong: rgba(251, 191, 36, 0.5);
+  --text-primary: #f8fafc;
+  --text-secondary: #ddd6fe;
+  --text-muted: #a5b4fc;
+  --accent-primary: #fbbf24;
+  --accent-secondary: #818cf8;
+  --accent-highlight: #c084fc;
+  --plaza-floor: #110f2b;
+  --plaza-grid: rgba(251, 191, 36, 0.12);
+  --plaza-path: rgba(167, 139, 250, 0.42);
+}
+
+[data-theme="underground-city"] {
+  --bg-canvas: #070c0e;
+  --bg-surface: #0f191d;
+  --bg-surface-elevated: #16242a;
+  --bg-panel: rgba(13, 22, 26, 0.94);
+  --border-subtle: rgba(45, 212, 191, 0.24);
+  --border-strong: rgba(251, 146, 60, 0.48);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #2dd4bf;
+  --accent-secondary: #fb923c;
+  --accent-highlight: #34d399;
+  --plaza-floor: #0c1518;
+  --plaza-grid: rgba(45, 212, 191, 0.12);
+  --plaza-path: rgba(251, 146, 60, 0.36);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced Motion Accessibility */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbars for panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
